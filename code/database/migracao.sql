@@ -1,0 +1,13 @@
+USE sistema_tarefas;
+
+CREATE TABLE IF NOT EXISTS alunos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL,
+    email VARCHAR(255),
+    telefone VARCHAR(20),
+    data_criacao DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE tarefas ADD COLUMN aluno_id INT;
+ALTER TABLE tarefas ADD FOREIGN KEY (aluno_id) REFERENCES alunos(id) ON DELETE SET NULL;
+
